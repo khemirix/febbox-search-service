@@ -16,6 +16,7 @@ use_default_settings:
       - brave
       - bing
       - google
+      - yahoo
 
 general:
   debug: false
@@ -48,4 +49,6 @@ engines:
   - name: bing
     disabled: false
   - name: google
+    disabled: false
+  - name: yahoo
     disabled: false
