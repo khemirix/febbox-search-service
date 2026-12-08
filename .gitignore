@@ -1,0 +1,16 @@
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local caches / data
+searxng-data/
+*.log
+.DS_Store

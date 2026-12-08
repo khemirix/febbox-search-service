@@ -1,0 +1,18 @@
+services:
+  searxng:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: febbox-search-service/searxng:local
+    env_file: .env
+    ports:
+      - "${SEARXNG_HOST_PORT:-8080}:10000"
+    depends_on:
+      - valkey
+    restart: unless-stopped
+
+  # The SearXNG limiter requires a Valkey-compatible database.
+  valkey:
+    image: docker.io/valkey/valkey:9-alpine
+    command: valkey-server --save "" --appendonly no --loglevel warning
+    restart: unless-stopped

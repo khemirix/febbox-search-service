@@ -1,0 +1,15 @@
+# Minimal override of SearXNG's built-in limiter defaults.
+# The limiter (bot protection / rate limiting) stays ENABLED; this file only
+# tells it which proxies are trusted so the real client IP can be read from
+# X-Forwarded-For when running behind Render's load balancer.
+#
+# Adjust these ranges if your deployment uses a different proxy network.
+[botdetection]
+trusted_proxies = [
+  "127.0.0.0/8",
+  "::1",
+  "10.0.0.0/8",
+  "172.16.0.0/12",
+  "192.168.0.0/16",
+  "fd00::/8",
+]

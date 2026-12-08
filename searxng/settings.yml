@@ -1,0 +1,51 @@
+# FebBox Search Service - SearXNG settings
+#
+# Only overrides are listed here; everything else is inherited from SearXNG's
+# shipped defaults. See https://docs.searxng.org/admin/settings/settings.html
+#
+# Secrets are NEVER stored in this file:
+#   - server.secret_key <- SEARXNG_SECRET (required, provided at runtime)
+#   - valkey.url        <- SEARXNG_VALKEY_URL (required for the limiter)
+
+use_default_settings:
+  engines:
+    # Keep only general-web engines that understand Google-style syntax
+    # (site:, quoted phrases). Other engines are not assumed to support it.
+    keep_only:
+      - duckduckgo
+      - brave
+      - bing
+      - google
+
+general:
+  debug: false
+  instance_name: "FebBox Search Service SearXNG"
+
+search:
+  # Enable both HTML (browsing) and JSON (Search API / tests).
+  formats:
+    - html
+    - json
+  autocomplete: ""
+  favicon_resolver: ""
+
+server:
+  limiter: true
+  method: "GET"
+  # secret_key is supplied via SEARXNG_SECRET by docker/entrypoint.sh.
+
+outgoing:
+  request_timeout: 5.0
+  max_request_timeout: 10.0
+
+engines:
+  # These engines forward the query to their upstream service. Only the
+  # upstream decides whether site: / quoted phrases are honored.
+  - name: duckduckgo
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: google
+    disabled: false
