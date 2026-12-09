@@ -9,14 +9,43 @@
 
 use_default_settings:
   engines:
-    # Keep only general-web engines that understand Google-style syntax
-    # (site:, quoted phrases). Other engines are not assumed to support it.
+    # Keep all available general web/text search engines. Media-only engines
+    # (images, videos, news, music), knowledge/utility engines, and engines
+    # marked inactive by this SearXNG version are excluded.
     keep_only:
-      - duckduckgo
-      - brave
+      - 360search
+      - baidu
       - bing
+      - boardreader
+      - brave
+      - crowdview
+      - duckduckgo
+      - duckduckgo web
+      - fastbot
+      - fireball
+      - fynd
+      - gabanza
+      - gmx
       - google
+      - google cse
+      - mwmbl
+      - naver
+      - privacywall
+      - quark
+      - qwant
+      - reloado
+      - resulthunter
+      - searchch
+      - seznam
+      - sogou
+      - tusksearch
+      - vuhuv
+      - wiby
+      - yacy
       - yahoo
+      - yandex
+      - yep
+      - zapmeta
 
 general:
   debug: false
@@ -42,13 +71,69 @@ outgoing:
 engines:
   # These engines forward the query to their upstream service. Only the
   # upstream decides whether site: / quoted phrases are honored.
-  - name: duckduckgo
+  - name: 360search
     disabled: false
-  - name: brave
+  - name: baidu
     disabled: false
   - name: bing
     disabled: false
+  - name: boardreader
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: crowdview
+    disabled: false
+  - name: duckduckgo
+    disabled: false
+  - name: duckduckgo web
+    disabled: false
+  - name: fastbot
+    disabled: false
+  - name: fireball
+    disabled: false
+  - name: fynd
+    disabled: false
+  - name: gabanza
+    disabled: false
+  - name: gmx
+    disabled: false
   - name: google
     disabled: false
+  - name: google cse
+    disabled: false
+  - name: mwmbl
+    disabled: false
+  - name: naver
+    disabled: false
+  - name: privacywall
+    disabled: false
+  - name: quark
+    disabled: false
+  - name: qwant
+    disabled: false
+  - name: reloado
+    disabled: false
+  - name: resulthunter
+    disabled: false
+  - name: searchch
+    disabled: false
+  - name: seznam
+    disabled: false
+  - name: sogou
+    disabled: false
+  - name: tusksearch
+    disabled: false
+  - name: vuhuv
+    disabled: false
+  - name: wiby
+    disabled: false
+  - name: yacy
+    disabled: false
   - name: yahoo
+    disabled: false
+  - name: yandex
+    disabled: false
+  - name: yep
+    disabled: false
+  - name: zapmeta
     disabled: false
