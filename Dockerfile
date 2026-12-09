@@ -1,21 +1,26 @@
-# syntax=docker/dockerfile:1
-# Official SearXNG image. Pin a version tag via --build-arg for reproducibility.
-ARG SEARXNG_IMAGE=docker.io/searxng/searxng:latest
-FROM ${SEARXNG_IMAGE}
+FROM lwthiker/curl-impersonate:0.6.1-ff-alpine AS curl-impersonate
 
-# Render (and most container hosts) require the HTTP server to listen on
-# 0.0.0.0 and on the port supplied in $PORT (Render default: 10000).
-# The official image uses Granian; GRANIAN_HOST / GRANIAN_PORT are its knobs.
-ENV GRANIAN_HOST=0.0.0.0
+FROM alpine:edge
+WORKDIR /var/www/html/4get
 
-COPY --chown=977:977 docker/entrypoint.sh /usr/local/bin/searxng-render-entrypoint.sh
-RUN chmod 755 /usr/local/bin/searxng-render-entrypoint.sh \
- && mkdir -p /etc/searxng \
- && chown 977:977 /etc/searxng
+RUN apk update && apk upgrade
+RUN apk add php apache2-ssl php85-fileinfo php85-openssl php85-iconv php85-common php85-dom php85-sodium php85-curl curl php85-pecl-apcu php85-apache2 imagemagick php85-pecl-imagick php85-mbstring imagemagick-webp imagemagick-jpeg nss ca-certificates ghostscript-fonts
 
-COPY --chown=977:977 searxng/settings.yml /etc/searxng/settings.yml
-COPY --chown=977:977 searxng/limiter.toml /etc/searxng/limiter.toml
+COPY --from=curl-impersonate /usr/local/bin /usr/local/bin
+COPY --from=curl-impersonate /usr/local/lib /usr/local/lib
 
-EXPOSE 10000
+ENV LD_PRELOAD=/usr/local/lib/libcurl-impersonate-ff.so
+ENV CURL_IMPERSONATE=ff117
+ENV CURL_IMPERSONATE_HEADERS=no
 
-ENTRYPOINT ["/usr/local/bin/searxng-render-entrypoint.sh"]
+COPY . .
+
+RUN chmod 777 /var/www/html/4get/icons
+
+EXPOSE 80
+EXPOSE 443
+
+ENV FOURGET_PROTO=http
+
+ENTRYPOINT  ["./docker/docker-entrypoint.sh"]
+CMD ["start"]

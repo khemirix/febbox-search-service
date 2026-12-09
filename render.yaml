@@ -1,30 +1,14 @@
 # Render Blueprint (definition only - nothing is deployed by this file).
 # Docs: https://render.com/docs/blueprint-spec
 services:
-  # Limiter backend. Private-only: reachable from the web service over
-  # Render's private network in the same region.
-  - type: keyvalue
-    name: febbox-search-valkey
-    plan: free
-    ipAllowList: []
-    maxmemoryPolicy: noeviction
-    persistenceMode: off
-
   - type: web
     name: febbox-search-searxng
     runtime: docker
     plan: free
     region: oregon
-    healthCheckPath: /healthz
+    healthCheckPath: /
     envVars:
       - key: PORT
         value: "10000"
-      - key: SEARXNG_SECRET
-        sync: false # You provide this in the Render Dashboard; never commit it.
-      - key: SEARXNG_LIMITER
-        value: "true"
-      - key: SEARXNG_VALKEY_URL
-        fromService:
-          type: keyvalue
-          name: febbox-search-valkey
-          property: connectionString # redis://... is normalized to valkey://... by the entrypoint.
+      - key: FOURGET_PROTO
+        value: "http"

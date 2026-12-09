@@ -1,0 +1,6 @@
+{
+	"port_4play": 3030,
+	"port_webserver": 3000,
+	"timeout": 30000,
+	"password": "cnc"
+}
